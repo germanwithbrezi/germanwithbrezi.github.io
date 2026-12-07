@@ -107,7 +107,7 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 </head>
 <body>
 <div id="app" v-scope v-cloak>
-<div style="width: 100%; overflow-x: hidden">
+<div style="width: 100%; overflow-x: clip">
 
 <!-- NAV -->
 <nav style="position: sticky; top: 0; z-index: 10; background: #FFCE00; border-bottom: 4px solid #1A1A1A">
@@ -133,6 +133,7 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 </div>
 <div class="hero-mascot" style="flex: 1 1 340px; display: flex; flex-direction: column; align-items: center; gap: 8px">
 <button @click="v.nextGreeting" aria-label="Tap to hear Brezi say a German greeting" class="press tap-pulse" style="display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 28px; padding: 18px 30px; box-shadow: 6px 6px 0 #1A1A1A; font-family: 'Bangers', system-ui, sans-serif; font-size: 48px; letter-spacing: 1.5px; color: #1A1A1A; position: relative">{{ v.greeting }}<svg class="spk" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C8161D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></button>
+<span style="font-size: 16px; font-weight: 800; color: #8E0E13">= {{ v.greetingEn }}</span>
 <span class="tap-hint" style="font-size: 15px; font-weight: 800">👆 Tap me to hear German</span>
 <svg class="bob hero-brezi" width="300" height="260" viewBox="0 0 220 190" aria-hidden="true">
 <path d="M110 160 C 45 160, 22 98, 52 64 C 82 30, 128 66, 110 104 C 92 66, 138 30, 168 64 C 198 98, 175 160, 110 160 Z" fill="none" stroke="#1A1A1A" stroke-width="30" stroke-linejoin="round"></path>
@@ -402,7 +403,13 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const greetings = ['Hallo!', 'Servus!', 'Moin!', 'Guten Tag!', 'Grüß Gott!', 'Na?'];
+    const greetPairs = [['Hallo!', 'Hello!'], ['Servus!', 'Hi! (south Germany)'], ['Moin!', 'Hi! (north Germany)'], ['Guten Tag!', 'Good day!'], ['Grüß Gott!', 'Hello! (Bavaria)'],
+      ['Guten Morgen!', 'Good morning!'], ['Guten Abend!', 'Good evening!'], ['Gute Nacht!', 'Good night!'], ['Na?', 'What’s up?'], ['Willkommen!', 'Welcome!'],
+      ['Wie geht’s?', 'How are you?'], ['Mir geht’s gut!', 'I’m fine!'], ['Danke!', 'Thank you!'], ['Bitte!', 'Please! / You’re welcome!'], ['Tschüss!', 'Bye!'],
+      ['Bis bald!', 'See you soon!'], ['Bis morgen!', 'See you tomorrow!'], ['Prost!', 'Cheers!'], ['Lecker!', 'Tasty!'], ['Super!', 'Great!'],
+      ['Wunderbar!', 'Wonderful!'], ['Genau!', 'Exactly!'], ['Alles klar!', 'All good!'], ['Viel Spaß!', 'Have fun!'], ['Viel Glück!', 'Good luck!'],
+      ['Mahlzeit!', 'Enjoy your meal! (at work)'], ['Ich liebe Deutsch!', 'I love German!']];
+    const greetings = greetPairs.map((g) => g[0]);
     const qs = [
       { id: 'a1', title: 'What are A1 and A2?', answer: 'They are the first two of six levels (A1 → C2). In A1 you introduce yourself, shop, tell the time and fill in forms. In A2 you talk about your past, your work and daily life, and handle appointments. Each level is about 80 hours of live class with me.', more: 'See the courses', href: '#course', bg: '#FFF6CC' },
       { id: 'exam', title: 'Which exams do you prepare for?', answer: 'Goethe-Zertifikat, telc Deutsch and ÖSD, at A1 and A2. All have four parts: listening, reading, writing and speaking. A1 checks simple everyday German. A2 adds short letters and longer conversations. The last classes of each level are full mock exams.', more: 'See the course', href: '#course', bg: '#FFE3E3' },
@@ -602,7 +609,7 @@ class Component extends DCLogic {
       course: course, levels: levels,
       intro: intros[s.introLang] || intros.en, introTabs: introTabs,
       lang: curLang, langs: langs,
-      greeting: greetings[s.greetIdx % greetings.length],
+      greeting: greetings[s.greetIdx % greetings.length], greetingEn: greetPairs[s.greetIdx % greetPairs.length][1],
       nextGreeting: () => {
         const n = s.greetIdx + 1;
         this.setState({ greetIdx: n });

@@ -62,7 +62,7 @@ section[id]{scroll-snap-align:start}
 </head>
 <body>
 <div id="app" v-scope v-cloak>
-<div style="width: 100%; overflow-x: hidden">
+<div style="width: 100%; overflow-x: clip">
 
 <!-- NAV -->
 <nav style="position: sticky; top: 0; z-index: 10; background: #FFCE00; border-bottom: 4px solid #1A1A1A">
@@ -289,7 +289,13 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const greetings = ['Hallo!', 'Servus!', 'Moin!', 'Guten Tag!', 'Grüß Gott!', 'Na?'];
+    const greetPairs = [['Hallo!', 'Hello!'], ['Servus!', 'Hi! (south Germany)'], ['Moin!', 'Hi! (north Germany)'], ['Guten Tag!', 'Good day!'], ['Grüß Gott!', 'Hello! (Bavaria)'],
+      ['Guten Morgen!', 'Good morning!'], ['Guten Abend!', 'Good evening!'], ['Gute Nacht!', 'Good night!'], ['Na?', 'What’s up?'], ['Willkommen!', 'Welcome!'],
+      ['Wie geht’s?', 'How are you?'], ['Mir geht’s gut!', 'I’m fine!'], ['Danke!', 'Thank you!'], ['Bitte!', 'Please! / You’re welcome!'], ['Tschüss!', 'Bye!'],
+      ['Bis bald!', 'See you soon!'], ['Bis morgen!', 'See you tomorrow!'], ['Prost!', 'Cheers!'], ['Lecker!', 'Tasty!'], ['Super!', 'Great!'],
+      ['Wunderbar!', 'Wonderful!'], ['Genau!', 'Exactly!'], ['Alles klar!', 'All good!'], ['Viel Spaß!', 'Have fun!'], ['Viel Glück!', 'Good luck!'],
+      ['Mahlzeit!', 'Enjoy your meal! (at work)'], ['Ich liebe Deutsch!', 'I love German!']];
+    const greetings = greetPairs.map((g) => g[0]);
     const qs = [
       { id: 'a1', title: 'What are A1 and A2?', answer: 'They are the first two of six levels (A1 → C2). In A1 you introduce yourself, shop, tell the time and fill in forms. In A2 you talk about your past, your work and daily life, and handle appointments. Each level is about 80 hours of live class with me.', more: 'See the courses', href: '#course', bg: '#FFF6CC' },
       { id: 'why', title: 'Why do I need a German certificate?', answer: 'Many German visas and jobs ask for proof of German. A1 is often the first requirement, and jobs like nursing usually need B1 or B2 later. A1 is where every path starts.', more: 'Book a free demo', href: '#book', bg: '#DFF1FF' },
@@ -533,7 +539,7 @@ class Component extends DCLogic {
       course: course, levels: levels,
       intro: intros[s.introLang] || intros.en, introTabs: introTabs,
       lang: curLang, langs: langs,
-      greeting: greetings[s.greetIdx % greetings.length],
+      greeting: greetings[s.greetIdx % greetings.length], greetingEn: greetPairs[s.greetIdx % greetPairs.length][1],
       nextGreeting: () => {
         const n = s.greetIdx + 1;
         this.setState({ greetIdx: n });
