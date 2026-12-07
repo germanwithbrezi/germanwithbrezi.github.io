@@ -74,9 +74,7 @@ section, header > div, section > div{padding-top:28px !important;padding-bottom:
 .m-chips .fact{padding:6px 12px !important;border-radius:999px !important;font-size:14px !important;border-width:2px !important}
 .m-only{display:block !important}
 .life-card{padding:12px !important}
-#life-de{font-size:17px !important}
-#life-en{font-size:12px !important}
-#life-say{width:40px !important;height:40px !important}
+#intro-play{width:64px !important;height:64px !important}
 #course .press{padding:9px 14px !important;font-size:15px !important}
 #course [style*="font-size: 44px"]{font-size:30px !important}
 .journey{padding:72px 6px 14px !important}
@@ -279,19 +277,14 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 </div>
 <div class="life-card" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #C8161D; padding: 22px">
 <div style="flex: 3 1 360px; min-width: 0; position: relative; border: 3px solid #1A1A1A; border-radius: 18px; overflow: hidden; background: #1A1A1A">
-<video id="life-video" src="assets/life.mp4" poster="assets/life-poster.jpg" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></video>
-<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px">
-<div style="background: #FFFFFF; border: 3px solid #1A1A1A; border-radius: 16px; padding: 8px 14px; box-shadow: 4px 4px 0 #1A1A1A">
-<div id="life-de" class="display" style="font-size: 30px; line-height: 1.05">Ich bin gern in den Bergen.</div>
-<div id="life-en" style="font-size: 14px; font-weight: 800; color: #8E0E13">I like being in the mountains.</div>
-</div>
-<button id="life-say" class="press" aria-label="Hear the sentence in German" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1A1A; background: #FFCE00; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></button>
-</div>
+<video id="intro-video" src="assets/life.mp4" poster="assets/life-poster.jpg" preload="metadata" playsinline style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1A1A1A"></video>
+<button id="intro-play" class="press" aria-label="Play Sruthi's intro video" style="position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: 4px solid #1A1A1A; background: #FFCE00; box-shadow: 5px 5px 0 #1A1A1A; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A1A1A"></path></svg>
+</button>
 </div>
 <div style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 12px">
-<span class="display" style="font-size: 40px; line-height: 1">Meine Hobbys</span>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">My free time, in German. Watch the video and read along: every scene is a sentence you'll learn in A1.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; background: #FFF6CC; border: 3px solid #1A1A1A; border-radius: 12px; padding: 10px 12px"><strong>gern</strong> = like to. It goes right after the verb.<br>Now you: <strong>Ich … gern!</strong></p>
+<span class="display" style="font-size: 40px; line-height: 1">Hallo from Germany!</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Press play: a short hello from me, and a look at my life in Germany.</p>
 </div>
 </div>
 </section>
@@ -675,18 +668,10 @@ class Component extends DCLogic {
 </script>
 <script>
 (function () {
-  var v = document.getElementById('life-video'); if (!v) return;
-  var cues = [[0, 'Ich bin gern in den Bergen.', 'I like being in the mountains.'], [3.03, 'Ich gehe gern spazieren.', 'I like going for walks.'],
-    [5.67, 'Ich schaukle gern!', 'I like swinging!'], [8.53, 'Ich fahre gern Fahrrad.', 'I like cycling.'], [11.53, 'Ich wandere gern.', 'I like hiking.'],
-    [17.67, 'Ich laufe gern.', 'I like running.'], [23.23, 'Ich sitze gern am Fluss.', 'I like sitting by the river.'], [28.33, 'Ich liebe den Winter!', 'I love winter!']];
-  var de = document.getElementById('life-de'), en = document.getElementById('life-en'), cur = -1;
-  v.addEventListener('timeupdate', function () {
-    var i = 0; for (var k = 0; k < cues.length; k++) if (v.currentTime >= cues[k][0]) i = k;
-    if (i !== cur) { cur = i; de.textContent = cues[i][1]; en.textContent = cues[i][2]; }
-  });
-  document.getElementById('life-say').addEventListener('click', function () {
-    try { var u = new SpeechSynthesisUtterance(de.textContent); u.lang = 'de-DE'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
-  });
+  var v = document.getElementById('intro-video'), btn = document.getElementById('intro-play');
+  if (!v || !btn) return;
+  btn.addEventListener('click', function () { v.controls = true; v.muted = false; v.play(); btn.style.display = 'none'; });
+  v.addEventListener('ended', function () { btn.style.display = 'flex'; v.controls = false; v.currentTime = 0; });
 })();
 </script>
 </body>
