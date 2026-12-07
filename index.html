@@ -43,6 +43,17 @@ a{color:#C8161D}a:hover{color:#8E0E13}
 @keyframes pulse{0%{box-shadow:6px 6px 0 #1A1A1A,0 0 0 0 rgba(200,22,29,.55)}70%{box-shadow:6px 6px 0 #1A1A1A,0 0 0 16px rgba(200,22,29,0)}100%{box-shadow:6px 6px 0 #1A1A1A,0 0 0 0 rgba(200,22,29,0)}}
 .tap-pulse{animation:pulse 1.8s ease-out infinite}
 .m-only{display:none}
+.vj{--row:84px;--y0:24px;position:relative;background:#FFFFFF;border:4px solid #1A1A1A;border-radius:24px;box-shadow:8px 8px 0 #1A1A1A;padding:var(--y0) 18px var(--y0) 96px}
+.vj-road{position:absolute;left:44px;top:calc(var(--y0) + var(--row)/2);height:calc(var(--row)*4);width:6px;background:repeating-linear-gradient(180deg,#1A1A1A 0 14px,transparent 14px 24px);border-radius:3px}
+.vj-row{list-style:none;height:var(--row);display:flex;align-items:center;gap:14px;position:relative}
+.vj-row::before{content:"";position:absolute;left:-50px;width:44px;top:50%;border-top:4px dotted #1A1A1A}
+.vj-icon{flex:none;width:56px;height:56px;border-radius:50%;border:4px solid #1A1A1A;box-shadow:3px 3px 0 #1A1A1A;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.vj-icon svg{width:28px;height:28px}
+.vj-title{font-size:17px;line-height:1.2}
+.vj-sub{font-size:14px;color:#444444}
+.vj-walker{position:absolute;left:47px;top:calc(var(--y0) + var(--row)/2 - 62px);z-index:2;animation:vwalk 12s ease-in-out infinite}
+.vj-walker .walker-fig{width:44px;height:66px}
+@keyframes vwalk{0%{transform:translateY(0);opacity:0}2.5%{transform:translateY(0);opacity:1}6.67%{transform:translateY(0)}16.67%{transform:translateY(var(--row))}23.33%{transform:translateY(var(--row))}33.33%{transform:translateY(calc(var(--row)*2))}40%{transform:translateY(calc(var(--row)*2))}50%{transform:translateY(calc(var(--row)*3))}56.67%{transform:translateY(calc(var(--row)*3))}66.67%{transform:translateY(calc(var(--row)*4))}95.83%{transform:translateY(calc(var(--row)*4));opacity:1}100%{transform:translateY(calc(var(--row)*4));opacity:0}}
 @media (max-width: 640px){
 nav > div{padding:8px 14px !important;gap:6px !important}
 nav a.display{font-size:22px !important}
@@ -74,7 +85,13 @@ section, header > div, section > div{padding-top:28px !important;padding-bottom:
 .m-chips .fact{padding:6px 12px !important;border-radius:999px !important;font-size:14px !important;border-width:2px !important}
 .m-only{display:block !important}
 .life-card{padding:12px !important}
-#intro-play{width:64px !important;height:64px !important}
+.vj{--row:62px;--y0:14px;padding-left:84px}
+.vj-icon{width:44px;height:44px;border-width:3px}
+.vj-icon svg{width:22px;height:22px}
+.vj-title{font-size:15px}
+.vj-sub{font-size:12px}
+.vj-row::before{left:-42px;width:36px}
+#intro-sound{font-size:14px !important;padding:6px 12px 6px 9px !important;left:10px !important;bottom:10px !important}
 #course .press{padding:9px 14px !important;font-size:15px !important}
 #course [style*="font-size: 44px"]{font-size:30px !important}
 .journey{padding:72px 6px 14px !important}
@@ -103,7 +120,7 @@ header#top, main section, #app > section, section[id]{scroll-snap-align:start}
 section{padding-top:18px !important;padding-bottom:18px !important}
 [style*="width: 380px"]{transform:scale(.86);transform-origin:top center;margin-bottom:-58px}
 }
-@media (prefers-reduced-motion: reduce){.walker,.walker-fig,.leg-a,.leg-b,.arms-down,.arms-up,.bob,.eye,.ticker,.ticker-rev,.wiggle,.pop{animation:none}}
+@media (prefers-reduced-motion: reduce){.vj-walker,.walker,.walker-fig,.leg-a,.leg-b,.arms-down,.arms-up,.bob,.eye,.ticker,.ticker-rev,.wiggle,.pop{animation:none}}
 </style>
 <style>[v-cloak]{display:none}html{scroll-behavior:smooth}</style>
 </head>
@@ -117,7 +134,7 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 <a href="#top" class="display" style="font-size: 30px; color: #1A1A1A; text-decoration: none">German <span style="color: #C8161D">with</span> Brezi <span style="font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 0">by Sruthi</span></a>
 <div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-weight: 800; font-size: 16px">
 <a href="#course" style="color: #1A1A1A; text-decoration: none">Courses</a>
-<a href="#about" style="color: #1A1A1A; text-decoration: none">About</a>
+<a href="#top" style="color: #1A1A1A; text-decoration: none">About</a>
 <a href="play.html" style="color: #1A1A1A; text-decoration: none">Play &amp; learn</a>
 <a href="#book" class="press" style="background: #C8161D; color: #FFFFFF; text-decoration: none; padding: 10px 18px; border: 3px solid #1A1A1A; border-radius: 999px; box-shadow: 4px 4px 0 #1A1A1A">Free demo class</a>
 </div>
@@ -126,41 +143,40 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 
 <!-- HERO -->
 <header id="top" class="halftone" style="background-color: #FFF6CC; border-bottom: 4px solid #1A1A1A">
-<div class="hero-wrap" style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span style="align-self: flex-start; background: #1A1A1A; color: #FFCE00; font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 15px; transform: rotate(-2deg)">ONLINE GERMAN · A1 &amp; A2</span>
-<h1 class="display hero-h1" style="margin: 0; font-size: 84px; line-height: 0.95">From <span style="color: #C8161D">“Hallo”</span><br>to your A1<br>certificate.</h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 540px">Small live online classes with a teacher who lives in Germany. Then on to A2.</p>
-<a href="#book" class="press" style="align-self: flex-start; background: #C8161D; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 19px; padding: 16px 28px; border: 3px solid #1A1A1A; border-radius: 14px; box-shadow: 6px 6px 0 #1A1A1A">Book a free demo class</a>
+<div style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px">
+<div style="flex: 3 1 480px; min-width: 0; position: relative; border: 4px solid #1A1A1A; border-radius: 22px; overflow: hidden; box-shadow: 8px 8px 0 #1A1A1A; background: #1A1A1A">
+<video id="intro-video" src="assets/intro.mp4" poster="assets/intro-poster.jpg" autoplay muted loop playsinline preload="auto" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1A1A1A"></video>
+<button id="intro-sound" class="press" aria-label="Turn sound on" style="position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; background: #FFCE00; color: #1A1A1A; border: 3px solid #1A1A1A; border-radius: 999px; box-shadow: 4px 4px 0 #1A1A1A; padding: 8px 16px 8px 12px; font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 16px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path class="snd-off" d="M22 9l-6 6M16 9l6 6"></path><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7" style="display: none"></path></svg><span id="intro-sound-label">Tap for sound</span></button>
 </div>
-<div class="hero-mascot" style="flex: 1 1 340px; display: flex; flex-direction: column; align-items: center; gap: 8px">
-<button @click="v.nextGreeting" aria-label="Tap to hear Brezi say a German greeting" class="press tap-pulse" style="display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 28px; padding: 18px 30px; box-shadow: 6px 6px 0 #1A1A1A; font-family: 'Bangers', system-ui, sans-serif; font-size: 48px; letter-spacing: 1.5px; color: #1A1A1A; position: relative">{{ v.greeting }}<svg class="spk" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C8161D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></button>
-<span style="font-size: 16px; font-weight: 800; color: #8E0E13">= {{ v.greetingEn }}</span>
-<span class="tap-hint" style="font-size: 15px; font-weight: 800">👆 Tap me to hear German</span>
-<svg class="bob hero-brezi" width="300" height="260" viewBox="0 0 220 190" aria-hidden="true">
-<path d="M110 160 C 45 160, 22 98, 52 64 C 82 30, 128 66, 110 104 C 92 66, 138 30, 168 64 C 198 98, 175 160, 110 160 Z" fill="none" stroke="#1A1A1A" stroke-width="30" stroke-linejoin="round"></path>
-<path d="M110 160 C 45 160, 22 98, 52 64 C 82 30, 128 66, 110 104 C 92 66, 138 30, 168 64 C 198 98, 175 160, 110 160 Z" fill="none" stroke="#C9813F" stroke-width="22" stroke-linejoin="round"></path>
-<circle cx="60" cy="70" r="3" fill="#FFFFFF"></circle>
-<circle cx="160" cy="72" r="3" fill="#FFFFFF"></circle>
-<circle cx="72" cy="140" r="3" fill="#FFFFFF"></circle>
-<circle cx="150" cy="138" r="3" fill="#FFFFFF"></circle>
-<circle cx="182" cy="110" r="3" fill="#FFFFFF"></circle>
-<ellipse class="eye" cx="96" cy="128" rx="7" ry="9" fill="#1A1A1A"></ellipse>
-<ellipse class="eye" cx="124" cy="128" rx="7" ry="9" fill="#1A1A1A"></ellipse>
-<path d="M98 144 Q 110 154 122 144" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"></path>
-<circle cx="86" cy="142" r="5" fill="#F08A8A"></circle>
-<circle cx="134" cy="142" r="5" fill="#F08A8A"></circle>
-</svg>
-<span class="display m-hide" style="font-size: 26px">Meet Brezi, your pretzel buddy</span>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #1A1A1A; color: #FFCE00; font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 15px; transform: rotate(-2deg)">ONLINE GERMAN · A1 &amp; A2</span>
+<h1 class="display" style="margin: 0; font-size: 52px; line-height: 1">German, made <span style="color: #C8161D">easy.</span></h1>
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="assets/sruthi.jpg" alt="Sruthi, your German teacher" style="width: 60px; height: 60px; border-radius: 50%; border: 3px solid #1A1A1A; box-shadow: 3px 3px 0 #C8161D; object-fit: cover; background: #FFFFFF; flex: none">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="display" style="font-size: 26px; line-height: 1">Hallo, ich bin Sruthi!</span>
+<div style="display: flex; gap: 6px" role="group" aria-label="Read my intro in">
+<template v-for="(t, $index) in v.introTabs">
+<button class="press" @click="t.pick" :aria-pressed="t.active" :style="t.style + ';padding:3px 10px;font-size:13px'">{{ t.label }}</button>
+</template>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">{{ v.intro }}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong>Lives in Germany</strong> · studying B2 · explains in English, తెలుగు, தமிழ், हिन्दी</p>
+<a href="#book" class="press" style="align-self: flex-start; background: #C8161D; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 19px; padding: 14px 26px; border: 3px solid #1A1A1A; border-radius: 14px; box-shadow: 6px 6px 0 #1A1A1A">Book a free demo class</a>
+<span style="font-size: 15px; font-weight: 800">📅 Next batch starts <span class="next-batch">soon</span></span>
 </div>
 </div>
 </header>
 
-<!-- COURSE -->
-<section id="course" style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+<!-- COURSES + JOURNEY -->
+<section id="course" style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 2 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 class="display" style="margin: 0; font-size: 60px">Courses</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 320px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #1A1A1A; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 260px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #1A1A1A; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span class="display" style="width: 64px; height: 64px; border-radius: 50%; background: #FFCE00; border: 3px solid #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 30px">A1</span>
 <span style="font-weight: 800; font-size: 17px">Beginner · from zero</span>
@@ -173,7 +189,7 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 <a href="#book" class="press" style="background: #C8161D; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 17px; padding: 12px 20px; border: 3px solid #1A1A1A; border-radius: 12px; box-shadow: 4px 4px 0 #1A1A1A">Reserve a seat</a>
 </div>
 </div>
-<div style="flex: 1 1 320px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #C8161D; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1 1 260px; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #C8161D; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span class="display" style="width: 64px; height: 64px; border-radius: 50%; background: #DFF1FF; border: 3px solid #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 30px">A2</span>
 <span style="font-weight: 800; font-size: 17px">Elementary · after A1</span>
@@ -187,15 +203,13 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 </div>
 </div>
 </div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6"><strong>When:</strong> evenings (Mon · Wed · Fri) or weekends, India time · a new batch every month · B1 coming soon<br><strong>Prepares you for:</strong> Goethe-Zertifikat · telc Deutsch · ÖSD</p>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 18px">
-<h2 class="display" style="margin: 0; font-size: 60px">Your German <span style="color: #C8161D">journey</span></h2>
-<div class="journey" style="position: relative; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #1A1A1A; padding: 104px 16px 24px">
-<div aria-hidden="true" class="road" style="position: absolute; left: 10%; right: 10%; top: 140px; height: 10px; background: repeating-linear-gradient(90deg, #1A1A1A 0 16px, transparent 16px 26px); border-radius: 5px"></div>
-<div aria-hidden="true" class="walker" style="position: absolute; top: 14px; left: 10%"><svg class="walker-fig" width="62" height="93" viewBox="0 0 60 90" aria-hidden="true">
+<p style="margin: 0; font-size: 16px; line-height: 1.6"><strong>Next batch:</strong> A1 &amp; A2 start <span class="next-batch" style="background: #FFCE00; padding: 0 6px; border-radius: 4px; font-weight: 800">soon</span><br><strong>When:</strong> evenings (Mon · Wed · Fri) or weekends, India time · B1 coming soon<br><strong>Prepares you for:</strong> Goethe-Zertifikat · telc Deutsch · ÖSD</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 class="display" style="margin: 0; font-size: 40px">Your German <span style="color: #C8161D">journey</span></h2>
+<div class="vj">
+<div aria-hidden="true" class="vj-road"></div>
+<div aria-hidden="true" class="vj-walker"><svg class="walker-fig" width="62" height="93" viewBox="0 0 60 90" aria-hidden="true">
 <g class="arms-up">
 <path d="M22 40 L 14 16" stroke="#B9774A" stroke-width="4" stroke-linecap="round"></path>
 <path d="M38 40 L 46 16" stroke="#B9774A" stroke-width="4" stroke-linecap="round"></path>
@@ -218,73 +232,13 @@ section{padding-top:18px !important;padding-bottom:18px !important}
 <rect x="41" y="44" width="11" height="13" rx="1.5" fill="#FFCE00" stroke="#1A1A1A" stroke-width="2"></rect>
 </g>
 </svg></div>
-<ol style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
-<li class="stop" style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; position: relative; z-index: 1">
-<span class="stop-icon" style="width: 72px; height: 72px; border-radius: 50%; background: #FFCE00; border: 4px solid #1A1A1A; box-shadow: 4px 4px 0 #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20"></path><path d="M10 9l4 2-4 2z"></path></svg></span>
-<strong class="stop-title" style="font-size: 17px; line-height: 1.2">1. Free demo</strong>
-<span class="m-hide" style="font-size: 14px; color: #444444">30 min, say hallo</span>
-</li>
-<li class="stop" style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; position: relative; z-index: 1">
-<span class="stop-icon" style="width: 72px; height: 72px; border-radius: 50%; background: #DFF1FF; border: 4px solid #1A1A1A; box-shadow: 4px 4px 0 #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"></path><path d="M14 20c.3-2.8 1.6-4.5 3.5-4.5S21.5 17 22 20"></path></svg></span>
-<strong class="stop-title" style="font-size: 17px; line-height: 1.2">2. Live online classes</strong>
-<span class="m-hide" style="font-size: 14px; color: #444444">3 a week, 5–8 learners</span>
-</li>
-<li class="stop" style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; position: relative; z-index: 1">
-<span class="stop-icon" style="width: 72px; height: 72px; border-radius: 50%; background: #FFE3E3; border: 4px solid #1A1A1A; box-shadow: 4px 4px 0 #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span>
-<strong class="stop-title" style="font-size: 17px; line-height: 1.2">3. Practise</strong>
-<span class="m-hide" style="font-size: 14px; color: #444444">Homework + recordings</span>
-</li>
-<li class="stop" style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; position: relative; z-index: 1">
-<span class="stop-icon" style="width: 72px; height: 72px; border-radius: 50%; background: #E6F6EC; border: 4px solid #1A1A1A; box-shadow: 4px 4px 0 #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M8.5 12l2 2 4-4"></path><path d="M8.5 17h7"></path></svg></span>
-<strong class="stop-title" style="font-size: 17px; line-height: 1.2">4. Mock exams</strong>
-<span class="m-hide" style="font-size: 14px; color: #444444">Timed, exam-style</span>
-</li>
-<li class="stop" style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; position: relative; z-index: 1">
-<span class="stop-icon" style="width: 72px; height: 72px; border-radius: 50%; background: #FFCE00; border: 4px solid #1A1A1A; box-shadow: 4px 4px 0 #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L7 21l5-2.5L17 21l-2-7.5"></path></svg></span>
-<strong class="stop-title" style="font-size: 17px; line-height: 1.2">5. Certificate!</strong>
-<span class="m-hide" style="font-size: 14px; color: #444444">Book the real exam</span>
-</li>
+<ol style="margin: 0; padding: 0">
+<li class="vj-row"><span class="vj-icon" style="background: #FFCE00"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20"></path><path d="M10 9l4 2-4 2z"></path></svg></span><span style="display: flex; flex-direction: column"><strong class="vj-title">1. Free demo</strong><span class="vj-sub">30 min, say hallo</span></span></li>
+<li class="vj-row"><span class="vj-icon" style="background: #DFF1FF"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"></path><path d="M14 20c.3-2.8 1.6-4.5 3.5-4.5S21.5 17 22 20"></path></svg></span><span style="display: flex; flex-direction: column"><strong class="vj-title">2. Live online classes</strong><span class="vj-sub">3 a week, 5–8 learners</span></span></li>
+<li class="vj-row"><span class="vj-icon" style="background: #FFE3E3"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span><span style="display: flex; flex-direction: column"><strong class="vj-title">3. Practise</strong><span class="vj-sub">Homework + recordings</span></span></li>
+<li class="vj-row"><span class="vj-icon" style="background: #E6F6EC"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M8.5 12l2 2 4-4"></path><path d="M8.5 17h7"></path></svg></span><span style="display: flex; flex-direction: column"><strong class="vj-title">4. Mock exams</strong><span class="vj-sub">Timed, exam-style</span></span></li>
+<li class="vj-row"><span class="vj-icon" style="background: #FFCE00"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L7 21l5-2.5L17 21l-2-7.5"></path></svg></span><span style="display: flex; flex-direction: column"><strong class="vj-title">5. Certificate!</strong><span class="vj-sub">Book the real exam</span></span></li>
 </ol>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 20px; display: flex; flex-direction: column; gap: 24px">
-<h2 class="display" style="margin: 0; font-size: 60px">Meet your <span style="color: #C8161D">teacher</span></h2>
-<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
-<div class="halftone" style="flex: 999 1 420px; background-color: #FFF6CC; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #1A1A1A; padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
-<div style="position: relative; width: 170px; height: 170px">
-<img src="assets/sruthi.jpg" alt="Sruthi, your German teacher" style="width: 170px; height: 170px; border-radius: 50%; border: 4px solid #1A1A1A; box-shadow: 5px 5px 0 #C8161D; object-fit: cover; background: #FFFFFF">
-<svg class="clip" width="78" height="68" viewBox="0 0 220 190" aria-hidden="true" style="position: absolute; top: -6px; left: -4px; transform: rotate(-24deg); filter: drop-shadow(3px 3px 0 #1A1A1A)">
-<path d="M110 160 C 45 160, 22 98, 52 64 C 82 30, 128 66, 110 104 C 92 66, 138 30, 168 64 C 198 98, 175 160, 110 160 Z" fill="none" stroke="#1A1A1A" stroke-width="34" stroke-linejoin="round"></path>
-<path d="M110 160 C 45 160, 22 98, 52 64 C 82 30, 128 66, 110 104 C 92 66, 138 30, 168 64 C 198 98, 175 160, 110 160 Z" fill="none" stroke="#C9813F" stroke-width="24" stroke-linejoin="round"></path>
-<circle cx="62" cy="72" r="5" fill="#FFFFFF"></circle><circle cx="158" cy="74" r="5" fill="#FFFFFF"></circle><circle cx="110" cy="150" r="5" fill="#FFFFFF"></circle>
-</svg>
-</div>
-<h3 class="display" style="margin: 0; font-size: 40px">Hallo, ich bin Sruthi!</h3>
-<div style="display: flex; gap: 8px" role="group" aria-label="Read my intro in">
-<template v-for="(t, $index) in v.introTabs">
-<button class="press" @click="t.pick" :aria-pressed="t.active" :style="t.style">{{ t.label }}</button>
-</template>
-</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">{{ v.intro }}</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 14px; font-weight: 800">
-<span style="background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 999px; padding: 6px 12px">Lives in Germany</span>
-<span style="background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 999px; padding: 6px 12px">B1 · studying B2</span>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.5"><strong>I can explain in:</strong> Deutsch · English · తెలుగు · தமிழ் · हिन्दी</p>
-</div>
-</div>
-<div class="life-card" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #FFFFFF; border: 4px solid #1A1A1A; border-radius: 24px; box-shadow: 8px 8px 0 #C8161D; padding: 22px">
-<div style="flex: 3 1 360px; min-width: 0; position: relative; border: 3px solid #1A1A1A; border-radius: 18px; overflow: hidden; background: #1A1A1A">
-<video id="intro-video" src="assets/life.mp4" poster="assets/life-poster.jpg" preload="metadata" playsinline style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1A1A1A"></video>
-<button id="intro-play" class="press" aria-label="Play Sruthi's intro video" style="position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: 4px solid #1A1A1A; background: #FFCE00; box-shadow: 5px 5px 0 #1A1A1A; display: flex; align-items: center; justify-content: center; padding: 0">
-<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A1A1A"></path></svg>
-</button>
-</div>
-<div style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 12px">
-<span class="display" style="font-size: 40px; line-height: 1">Hallo from Germany!</span>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">Press play: a short hello from me, and a look at my life in Germany.</p>
 </div>
 </div>
 </section>
@@ -668,10 +622,28 @@ class Component extends DCLogic {
 </script>
 <script>
 (function () {
-  var v = document.getElementById('intro-video'), btn = document.getElementById('intro-play');
+  var v = document.getElementById('intro-video'), btn = document.getElementById('intro-sound'), lab = document.getElementById('intro-sound-label');
   if (!v || !btn) return;
-  btn.addEventListener('click', function () { v.controls = true; v.muted = false; v.play(); btn.style.display = 'none'; });
-  v.addEventListener('ended', function () { btn.style.display = 'flex'; v.controls = false; v.currentTime = 0; });
+  var on = btn.querySelector('.snd-on'), off = btn.querySelector('.snd-off'), started = false;
+  function show(sound){ on.style.display = sound ? '' : 'none'; off.style.display = sound ? 'none' : ''; lab.textContent = sound ? 'Mute' : 'Tap for sound'; btn.setAttribute('aria-label', sound ? 'Mute video' : 'Turn sound on'); }
+  btn.addEventListener('click', function () {
+    if (v.muted) { if (!started) { v.currentTime = 0; started = true; } v.muted = false; v.loop = false; v.play(); show(true); }
+    else { v.muted = true; v.loop = true; show(false); }
+  });
+  v.addEventListener('ended', function () { v.muted = true; v.loop = true; started = false; show(false); v.currentTime = 0; v.play(); });
+  var p = v.play(); if (p && p.catch) p.catch(function(){});
+})();
+</script>
+<script>
+(function () {
+  // Batches start on the first Monday of each month. If that is less than 7 days away (or past), show the next month's.
+  function firstMonday(y, m) { var d = new Date(y, m, 1); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); return d; }
+  var now = new Date(); now.setHours(0, 0, 0, 0);
+  var y = now.getFullYear(), m = now.getMonth(), d = firstMonday(y, m);
+  while ((d - now) / 86400000 < 7) { m++; if (m > 11) { m = 0; y++; } d = firstMonday(y, m); }
+  var txt = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  function fill() { document.querySelectorAll('.next-batch').forEach(function (el) { el.textContent = txt; }); }
+  fill(); setTimeout(fill, 300); setTimeout(fill, 1500);
 })();
 </script>
 </body>
