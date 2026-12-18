@@ -300,7 +300,7 @@ class Component extends DCLogic {
       { id: 'a1', title: 'What are A1 and A2?', answer: 'They are the first two of six levels (A1 → C2). In A1 you introduce yourself, shop, tell the time and fill in forms. In A2 you talk about your past, your work and daily life, and handle appointments. Each level is about 80 hours of live class with me.', more: 'See the courses', href: '#course', bg: '#FFF6CC' },
       { id: 'why', title: 'Why do I need a German certificate?', answer: 'Many German visas and jobs ask for proof of German. A1 is often the first requirement, and jobs like nursing usually need B1 or B2 later. A1 is where every path starts.', more: 'Book a free demo', href: '#book', bg: '#DFF1FF' },
       { id: 'exam', title: 'What is in the Goethe A1 and A2 exams?', answer: 'Both have four parts: listening, reading, writing and speaking. A1 checks simple everyday German. A2 adds short letters and longer conversations. The last classes of each level are full mock exams.', more: 'See the course', href: '#course', bg: '#FFE3E3' },
-      { id: 'long', title: 'How long does it take?', answer: 'About 14 weeks per level: 40 live classes of 2 hours, 3 classes a week, plus around 2 hours of homework a week. A1 + A2 together take about 7 months.', more: 'See the course', href: '#course', bg: '#E6F6EC' },
+      { id: 'long', title: 'How long does it take?', answer: 'About 10 weeks (2½ months) per level: 40 live classes of 2 hours, 4 classes a week, plus around 2 hours of homework a week. A1 + A2 together take about 5 months.', more: 'See the course', href: '#course', bg: '#E6F6EC' },
       { id: 'zero', title: 'I know zero German. Is that OK?', answer: 'Perfect, actually. A1 starts from "Hallo". Everything is explained in English, step by step.', more: 'Try the der/die/das game', href: 'play.html', bg: '#FFF6CC' },
       { id: 'lang', title: 'Can I join A2 directly?', answer: 'Yes, if you passed A1 or already know the A1 basics. Book a free demo class and I will check your level in 10 minutes.', more: 'Book a free demo', href: '#book', bg: '#DFF1FF' }
     ];
@@ -480,10 +480,10 @@ class Component extends DCLogic {
     const cd = courseData[s.level] || courseData.A1;
     const tile = (bg) => 'background: ' + bg + '; border: 3px solid #1A1A1A; border-radius: 14px; padding: 16px';
     const course = {
-      short: cd.short, title: cd.title, lead: cd.lead, batches: [{ name: 'Evening batch', when: 'Mon · Wed · Fri · 7:00–9:00 pm IST', start: 'Starts [DATE]' }, { name: 'Weekend batch', when: 'Sat · Sun · 3:00–6:00 pm IST', start: 'Starts [DATE]' }],
+      short: cd.short, title: cd.title, lead: cd.lead, batches: [{ name: 'Evening batch', when: 'Mon · Tue · Thu · Fri · 7:00–9:00 pm IST', start: 'Starts [DATE]' }, { name: 'Weekend batch', when: 'Sat · Sun · 10 am–12 pm & 3–5 pm IST', start: 'Starts [DATE]' }],
       items: [
         { head: '5–8 learners', text: 'Small enough that everyone speaks', style: tile('#DFF1FF') },
-        { head: '40 live classes', text: '2 hours each online, 3 a week', style: tile('#FFE3E3') },
+        { head: '40 live classes', text: '2 hours each, 4 a week · 10 weeks', style: tile('#FFE3E3') },
         { head: cd.book, text: 'The book Goethe-Institut India uses', style: tile('#FFF6CC') },
         { head: 'Exam-ready', text: cd.exam, style: tile('#E6F6EC') }
       ]
